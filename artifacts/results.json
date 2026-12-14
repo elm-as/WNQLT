@@ -1,0 +1,475 @@
+{
+  "dataset": {
+    "wines": 6497,
+    "unique_wines": 5320,
+    "red": 1599,
+    "white": 4898
+  },
+  "audit": [
+    {
+      "check": "red: rows identical to an earlier row",
+      "count": 240,
+      "action": "kept, grouped for validation"
+    },
+    {
+      "check": "white: rows identical to an earlier row",
+      "count": 937,
+      "action": "kept, grouped for validation"
+    },
+    {
+      "check": "Duplicate groups with different quality grades",
+      "count": 0,
+      "action": "none found"
+    },
+    {
+      "check": "Negative measurement",
+      "count": 0,
+      "action": "none found"
+    },
+    {
+      "check": "Grades 3 or 9 (fewer than 1% of wines)",
+      "count": 35,
+      "action": "kept; ordinal models handle rare ends"
+    }
+  ],
+  "kpis": {
+    "best_model": "LightGBM, rounded",
+    "duplicate_share_pct": 33.4,
+    "qwk_shuffled_all": 0.6278,
+    "qwk_grouped_all": 0.5483,
+    "qwk_shuffled_twins": 0.7922,
+    "qwk_grouped_twins": 0.5545,
+    "qwk_red_to_white": 0.3228,
+    "qwk_white_to_red": 0.1797,
+    "top_driver_red": "alcohol",
+    "top_driver_white": "density"
+  },
+  "scores": [
+    {
+      "subset": "All wines",
+      "protocol": "Grouped 5-fold, duplicates grouped",
+      "model": "LightGBM, rounded",
+      "qwk": 0.5483,
+      "mae": 0.4687,
+      "exact_pct": 56.8878,
+      "within_one_pct": 96.4753,
+      "n": 6497.0
+    },
+    {
+      "subset": "All wines",
+      "protocol": "Grouped 5-fold, duplicates grouped",
+      "model": "Majority class",
+      "qwk": 0.0,
+      "mae": 0.6372,
+      "exact_pct": 43.6509,
+      "within_one_pct": 93.1661,
+      "n": 6497.0
+    },
+    {
+      "subset": "All wines",
+      "protocol": "Grouped 5-fold, duplicates grouped",
+      "model": "Ordinal logit",
+      "qwk": 0.4234,
+      "mae": 0.5176,
+      "exact_pct": 53.8556,
+      "within_one_pct": 94.9207,
+      "n": 6497.0
+    },
+    {
+      "subset": "All wines",
+      "protocol": "Grouped 5-fold, duplicates grouped",
+      "model": "Ridge, rounded",
+      "qwk": 0.4248,
+      "mae": 0.5155,
+      "exact_pct": 53.6555,
+      "within_one_pct": 95.1208,
+      "n": 6497.0
+    },
+    {
+      "subset": "All wines",
+      "protocol": "Shuffled 5-fold, duplicates kept",
+      "model": "LightGBM, rounded",
+      "qwk": 0.6278,
+      "mae": 0.3963,
+      "exact_pct": 63.3061,
+      "within_one_pct": 97.2757,
+      "n": 6497.0
+    },
+    {
+      "subset": "All wines",
+      "protocol": "Shuffled 5-fold, duplicates kept",
+      "model": "Majority class",
+      "qwk": 0.0,
+      "mae": 0.6372,
+      "exact_pct": 43.6509,
+      "within_one_pct": 93.1661,
+      "n": 6497.0
+    },
+    {
+      "subset": "All wines",
+      "protocol": "Shuffled 5-fold, duplicates kept",
+      "model": "Ordinal logit",
+      "qwk": 0.4333,
+      "mae": 0.5102,
+      "exact_pct": 54.3943,
+      "within_one_pct": 95.09,
+      "n": 6497.0
+    },
+    {
+      "subset": "All wines",
+      "protocol": "Shuffled 5-fold, duplicates kept",
+      "model": "Ridge, rounded",
+      "qwk": 0.425,
+      "mae": 0.5156,
+      "exact_pct": 53.6401,
+      "within_one_pct": 95.1362,
+      "n": 6497.0
+    },
+    {
+      "subset": "Wines with an identical twin",
+      "protocol": "Grouped 5-fold, duplicates grouped",
+      "model": "LightGBM, rounded",
+      "qwk": 0.5545,
+      "mae": 0.456,
+      "exact_pct": 57.4458,
+      "within_one_pct": 96.9571,
+      "n": 2169.0
+    },
+    {
+      "subset": "Wines with an identical twin",
+      "protocol": "Grouped 5-fold, duplicates grouped",
+      "model": "Majority class",
+      "qwk": 0.0,
+      "mae": 0.6086,
+      "exact_pct": 43.6607,
+      "within_one_pct": 95.4818,
+      "n": 2169.0
+    },
+    {
+      "subset": "Wines with an identical twin",
+      "protocol": "Grouped 5-fold, duplicates grouped",
+      "model": "Ordinal logit",
+      "qwk": 0.3964,
+      "mae": 0.5136,
+      "exact_pct": 54.6796,
+      "within_one_pct": 94.6058,
+      "n": 2169.0
+    },
+    {
+      "subset": "Wines with an identical twin",
+      "protocol": "Grouped 5-fold, duplicates grouped",
+      "model": "Ridge, rounded",
+      "qwk": 0.4137,
+      "mae": 0.5044,
+      "exact_pct": 54.1263,
+      "within_one_pct": 95.4357,
+      "n": 2169.0
+    },
+    {
+      "subset": "Wines with an identical twin",
+      "protocol": "Shuffled 5-fold, duplicates kept",
+      "model": "LightGBM, rounded",
+      "qwk": 0.7922,
+      "mae": 0.2374,
+      "exact_pct": 76.9479,
+      "within_one_pct": 99.3084,
+      "n": 2169.0
+    },
+    {
+      "subset": "Wines with an identical twin",
+      "protocol": "Shuffled 5-fold, duplicates kept",
+      "model": "Majority class",
+      "qwk": 0.0,
+      "mae": 0.6086,
+      "exact_pct": 43.6607,
+      "within_one_pct": 95.4818,
+      "n": 2169.0
+    },
+    {
+      "subset": "Wines with an identical twin",
+      "protocol": "Shuffled 5-fold, duplicates kept",
+      "model": "Ordinal logit",
+      "qwk": 0.4123,
+      "mae": 0.5021,
+      "exact_pct": 55.5556,
+      "within_one_pct": 94.7902,
+      "n": 2169.0
+    },
+    {
+      "subset": "Wines with an identical twin",
+      "protocol": "Shuffled 5-fold, duplicates kept",
+      "model": "Ridge, rounded",
+      "qwk": 0.4168,
+      "mae": 0.5007,
+      "exact_pct": 54.6335,
+      "within_one_pct": 95.2974,
+      "n": 2169.0
+    }
+  ],
+  "transfer": [
+    {
+      "direction": "red -> white",
+      "model": "LightGBM, rounded",
+      "qwk": 0.3228,
+      "mae": 0.6158,
+      "exact_pct": 46.9578,
+      "within_one_pct": 92.1484,
+      "n": 3961.0
+    },
+    {
+      "direction": "red -> white",
+      "model": "Majority class",
+      "qwk": 0.0,
+      "mae": 0.9523,
+      "exact_pct": 29.6642,
+      "within_one_pct": 78.667,
+      "n": 3961.0
+    },
+    {
+      "direction": "red -> white",
+      "model": "Ordinal logit",
+      "qwk": 0.3782,
+      "mae": 0.5486,
+      "exact_pct": 51.7294,
+      "within_one_pct": 93.9662,
+      "n": 3961.0
+    },
+    {
+      "direction": "red -> white",
+      "model": "Ridge, rounded",
+      "qwk": 0.3499,
+      "mae": 0.5491,
+      "exact_pct": 51.8303,
+      "within_one_pct": 93.8904,
+      "n": 3961.0
+    },
+    {
+      "direction": "white -> red",
+      "model": "LightGBM, rounded",
+      "qwk": 0.1797,
+      "mae": 1.0721,
+      "exact_pct": 22.8109,
+      "within_one_pct": 73.2892,
+      "n": 1359.0
+    },
+    {
+      "direction": "white -> red",
+      "model": "Majority class",
+      "qwk": 0.0,
+      "mae": 0.6726,
+      "exact_pct": 39.3672,
+      "within_one_pct": 94.1133,
+      "n": 1359.0
+    },
+    {
+      "direction": "white -> red",
+      "model": "Ordinal logit",
+      "qwk": 0.3494,
+      "mae": 0.6505,
+      "exact_pct": 44.5916,
+      "within_one_pct": 90.8021,
+      "n": 1359.0
+    },
+    {
+      "direction": "white -> red",
+      "model": "Ridge, rounded",
+      "qwk": 0.3898,
+      "mae": 0.6247,
+      "exact_pct": 46.2104,
+      "within_one_pct": 91.6115,
+      "n": 1359.0
+    }
+  ],
+  "drivers": [
+    {
+      "color": "red",
+      "measurement": "fixed_acidity",
+      "log_odds_per_sd": 0.1836,
+      "abs_effect": 0.1836
+    },
+    {
+      "color": "red",
+      "measurement": "volatile_acidity",
+      "log_odds_per_sd": -0.6291,
+      "abs_effect": 0.6291
+    },
+    {
+      "color": "red",
+      "measurement": "citric_acid",
+      "log_odds_per_sd": -0.1701,
+      "abs_effect": 0.1701
+    },
+    {
+      "color": "red",
+      "measurement": "residual_sugar",
+      "log_odds_per_sd": 0.0726,
+      "abs_effect": 0.0726
+    },
+    {
+      "color": "red",
+      "measurement": "chlorides",
+      "log_odds_per_sd": -0.2489,
+      "abs_effect": 0.2489
+    },
+    {
+      "color": "red",
+      "measurement": "free_so2",
+      "log_odds_per_sd": 0.2017,
+      "abs_effect": 0.2017
+    },
+    {
+      "color": "red",
+      "measurement": "total_so2",
+      "log_odds_per_sd": -0.3368,
+      "abs_effect": 0.3368
+    },
+    {
+      "color": "red",
+      "measurement": "density",
+      "log_odds_per_sd": -0.0946,
+      "abs_effect": 0.0946
+    },
+    {
+      "color": "red",
+      "measurement": "ph",
+      "log_odds_per_sd": -0.1367,
+      "abs_effect": 0.1367
+    },
+    {
+      "color": "red",
+      "measurement": "sulphates",
+      "log_odds_per_sd": 0.5323,
+      "abs_effect": 0.5323
+    },
+    {
+      "color": "red",
+      "measurement": "alcohol",
+      "log_odds_per_sd": 0.9139,
+      "abs_effect": 0.9139
+    },
+    {
+      "color": "white",
+      "measurement": "fixed_acidity",
+      "log_odds_per_sd": 0.1066,
+      "abs_effect": 0.1066
+    },
+    {
+      "color": "white",
+      "measurement": "volatile_acidity",
+      "log_odds_per_sd": -0.4476,
+      "abs_effect": 0.4476
+    },
+    {
+      "color": "white",
+      "measurement": "citric_acid",
+      "log_odds_per_sd": 0.0843,
+      "abs_effect": 0.0843
+    },
+    {
+      "color": "white",
+      "measurement": "residual_sugar",
+      "log_odds_per_sd": 0.7023,
+      "abs_effect": 0.7023
+    },
+    {
+      "color": "white",
+      "measurement": "chlorides",
+      "log_odds_per_sd": -0.0583,
+      "abs_effect": 0.0583
+    },
+    {
+      "color": "white",
+      "measurement": "free_so2",
+      "log_odds_per_sd": 0.4719,
+      "abs_effect": 0.4719
+    },
+    {
+      "color": "white",
+      "measurement": "total_so2",
+      "log_odds_per_sd": -0.1472,
+      "abs_effect": 0.1472
+    },
+    {
+      "color": "white",
+      "measurement": "density",
+      "log_odds_per_sd": -0.8805,
+      "abs_effect": 0.8805
+    },
+    {
+      "color": "white",
+      "measurement": "ph",
+      "log_odds_per_sd": 0.2906,
+      "abs_effect": 0.2906
+    },
+    {
+      "color": "white",
+      "measurement": "sulphates",
+      "log_odds_per_sd": 0.1939,
+      "abs_effect": 0.1939
+    },
+    {
+      "color": "white",
+      "measurement": "alcohol",
+      "log_odds_per_sd": 0.7492,
+      "abs_effect": 0.7492
+    }
+  ],
+  "confusion": [
+    {
+      "actual": 3,
+      "4": 13.3,
+      "5": 60.0,
+      "6": 26.7,
+      "7": 0.0,
+      "8": 0.0
+    },
+    {
+      "actual": 4,
+      "4": 6.0,
+      "5": 70.4,
+      "6": 23.1,
+      "7": 0.5,
+      "8": 0.0
+    },
+    {
+      "actual": 5,
+      "4": 0.7,
+      "5": 62.9,
+      "6": 34.9,
+      "7": 1.4,
+      "8": 0.0
+    },
+    {
+      "actual": 6,
+      "4": 0.1,
+      "5": 21.6,
+      "6": 67.4,
+      "7": 10.9,
+      "8": 0.0
+    },
+    {
+      "actual": 7,
+      "4": 0.1,
+      "5": 3.4,
+      "6": 56.7,
+      "7": 39.5,
+      "8": 0.3
+    },
+    {
+      "actual": 8,
+      "4": 0.0,
+      "5": 1.6,
+      "6": 37.8,
+      "7": 60.6,
+      "8": 0.0
+    },
+    {
+      "actual": 9,
+      "4": 0.0,
+      "5": 20.0,
+      "6": 0.0,
+      "7": 80.0,
+      "8": 0.0
+    }
+  ]
+}
